@@ -1,0 +1,190 @@
+/* ===== 赛博斗蛐蛐 v2 - 专业辩论赛 ===== */
+
+:root {
+  --bg: #0a0a0f;
+  --bg-card: #14141f;
+  --bg-input: #1a1a2e;
+  --border: #2a2a3e;
+  --text: #e0e0e0;
+  --text-dim: #888;
+  --accent-affirm: #00e676;
+  --accent-neg: #ff5252;
+  --accent-judge: #ffd740;
+  --accent-gold: #ffd740;
+  --radius: 10px;
+  --font-mono: 'Cascadia Code','Fira Code','JetBrains Mono',monospace;
+}
+
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;min-height:100vh;overflow-x:hidden}
+#app{min-height:100vh}
+
+/* ===== 布局 ===== */
+.app-root{max-width:1700px;margin:0 auto;padding:16px 20px;min-height:100vh;display:flex;flex-direction:column}
+.app-header{text-align:center;padding:18px 0 12px;border-bottom:1px solid var(--border);margin-bottom:16px}
+.app-header h1{font-size:1.8rem;background:linear-gradient(135deg,var(--accent-affirm),var(--accent-judge),var(--accent-neg));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.app-header .subtitle{-webkit-text-fill-color:var(--text-dim);font-size:.95rem;margin-left:6px}
+.tagline{color:var(--text-dim);font-size:.82rem;margin-top:2px}
+
+.main-layout{display:flex;gap:20px;flex:1;min-height:0}
+.sidebar{width:380px;flex-shrink:0}
+.sidebar-scroll{display:flex;flex-direction:column;gap:10px;max-height:calc(100vh - 120px);overflow-y:auto;padding-right:4px}
+.debate-main{flex:1;display:flex;flex-direction:column;min-width:0}
+
+/* ===== 团队面板 ===== */
+.team-panel,.judge-panel{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);padding:14px}
+.team-panel.affirmative{border-left:3px solid var(--accent-affirm)}
+.team-panel.negative{border-left:3px solid var(--accent-neg)}
+.judge-panel{border-left:3px solid var(--accent-judge)}
+
+.panel-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.side-badge{font-weight:700;font-size:.95rem;padding:3px 12px;border-radius:20px}
+.affirmative .side-badge{color:var(--accent-affirm);background:rgba(0,230,118,.1)}
+.negative .side-badge{color:var(--accent-neg);background:rgba(255,82,82,.1)}
+.judge-badge{font-weight:700;font-size:.95rem;color:var(--accent-judge);background:rgba(255,215,64,.1);padding:3px 12px;border-radius:20px}
+.status-dot{font-size:13px}.status-dot.ok{color:var(--accent-affirm)}.status-dot:not(.ok){color:var(--text-dim)}
+
+.field{margin-bottom:8px}
+.field label{display:block;font-size:.73rem;color:var(--text-dim);margin-bottom:3px;font-weight:500}
+.field input,.field select,.field textarea{width:100%;padding:7px 9px;background:var(--bg-input);border:1px solid var(--border);border-radius:6px;color:var(--text);font-size:.82rem;outline:none;transition:border-color .2s}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--accent-judge)}
+.field textarea{resize:vertical;font-family:var(--font-mono);font-size:.76rem}
+.field select{cursor:pointer}
+.field summary{cursor:pointer;color:var(--text-dim);font-size:.76rem;user-select:none}
+.error-msg{color:var(--accent-neg);font-size:.73rem;margin-top:3px}
+
+/* 辩手卡片 */
+.debaters-section{margin-top:10px;border-top:1px solid var(--border);padding-top:8px}
+.debater-card{background:rgba(255,255,255,.02);border:1px solid var(--border);border-radius:8px;padding:8px 10px;margin-bottom:8px}
+.debater-role{font-weight:700;font-size:.82rem;margin-bottom:6px}
+.role-desc{font-weight:400;font-size:.7rem;color:var(--text-dim);margin-left:6px}
+.affirmative .debater-role{color:var(--accent-affirm)}
+.negative .debater-role{color:var(--accent-neg)}
+.debater-model-fallback{font-size:.7rem;color:var(--text-dim);font-style:italic;margin-top:4px}
+
+.vs-divider{text-align:center;font-size:1.3rem;font-weight:900;color:var(--accent-judge);letter-spacing:4px;padding:2px 0}
+.judge-divider{font-size:1.5rem}
+
+/* ===== 按钮 ===== */
+.btn{padding:7px 16px;border:none;border-radius:6px;font-size:.82rem;cursor:pointer;font-weight:600;transition:all .2s;display:inline-flex;align-items:center;gap:6px}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn-fetch{background:var(--bg-input);color:var(--text);border:1px solid var(--border);width:100%;justify-content:center}
+.btn-fetch:hover:not(:disabled){border-color:var(--accent-judge);color:var(--accent-judge)}
+.btn-start{background:linear-gradient(135deg,var(--accent-judge),#ff9100);color:#000;font-size:.95rem;padding:12px 32px;white-space:nowrap}
+.btn-start:hover:not(:disabled){filter:brightness(1.15);transform:translateY(-1px)}
+.btn-stop{background:var(--accent-neg);color:#fff}
+.btn-stop:hover{filter:brightness(1.15)}
+
+.spinner{width:13px;height:13px;border:2px solid var(--border);border-top-color:var(--accent-judge);border-radius:50%;animation:spin .7s linear infinite;display:inline-block}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* ===== 辩题输入 ===== */
+.topic-section{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);padding:14px;margin-bottom:14px}
+.topic-input-row{display:flex;gap:12px}
+.topic-input{flex:1;padding:12px 16px;background:var(--bg-input);border:2px solid var(--border);border-radius:8px;color:var(--text);font-size:.95rem;outline:none;transition:border-color .2s}
+.topic-input:focus{border-color:var(--accent-judge)}
+.topic-options{margin-top:8px;display:flex;align-items:center;gap:8px;font-size:.78rem;color:var(--text-dim)}
+.topic-options select{padding:3px 8px;background:var(--bg-input);border:1px solid var(--border);border-radius:4px;color:var(--text);font-size:.78rem;cursor:pointer}
+
+/* ===== 辩论展示区 ===== */
+.debate-arena{flex:1;background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);padding:18px;overflow-y:auto;max-height:calc(100vh - 240px);min-height:400px}
+.arena-empty{display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;min-height:300px;color:var(--text-dim);text-align:center}
+.arena-empty-icon{font-size:3.5rem;margin-bottom:14px;opacity:.35}
+
+/* ===== 阶段 & 消息 ===== */
+.phase-block{margin-bottom:20px;animation:fadeIn .3s ease}
+@keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+
+.phase-label{text-align:center;font-size:.82rem;font-weight:700;color:var(--accent-judge);margin-bottom:10px;letter-spacing:2px}
+.phase-label.host{color:var(--text-dim);font-style:italic}
+.phase-label::before,.phase-label::after{content:' ◆ ';color:var(--border)}
+.phase-label.current{animation:pulse 1.5s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.5}}
+
+.message-card{background:var(--bg-input);border-radius:var(--radius);padding:16px;margin-bottom:10px;border-left:3px solid var(--border);animation:fadeIn .35s ease}
+.message-card.affirmative{border-left-color:var(--accent-affirm)}
+.message-card.negative{border-left-color:var(--accent-neg)}
+.message-card.judge{border-left-color:var(--accent-judge);background:rgba(255,215,64,.03)}
+
+.message-card.host{border-left-color:var(--accent-judge);background:rgba(255,215,64,.04);text-align:center}
+.message-card.host .msg-header{justify-content:center}
+.message-card.host .msg-role{color:var(--accent-judge);background:rgba(255,215,64,.12)}
+.msg-header{display:flex;align-items:center;gap:10px;margin-bottom:10px;font-size:.8rem}
+.msg-role{font-weight:700;padding:3px 12px;border-radius:14px;font-size:.76rem}
+.affirmative .msg-role{color:var(--accent-affirm);background:rgba(0,230,118,.12)}
+.negative .msg-role{color:var(--accent-neg);background:rgba(255,82,82,.12)}
+.judge .msg-role,.message-card.judge .msg-role{color:var(--accent-judge);background:rgba(255,215,64,.12)}
+.msg-model{color:var(--text-dim);font-size:.72rem;font-family:var(--font-mono)}
+.msg-streaming{color:var(--accent-judge);font-size:.73rem;animation:pulse 1.5s infinite}
+.msg-error{color:var(--accent-neg);font-size:.73rem}
+
+/* 思维链 */
+.thinking-block{margin-bottom:10px}
+.thinking-block details{background:rgba(255,215,64,.05);border:1px solid rgba(255,215,64,.15);border-radius:6px;padding:8px 12px}
+.thinking-block summary{cursor:pointer;font-size:.78rem;color:var(--accent-judge);user-select:none}
+.thinking-text{font-size:.74rem;color:#b0a060;white-space:pre-wrap;word-break:break-word;font-family:var(--font-mono);line-height:1.5;margin-top:6px;max-height:300px;overflow-y:auto}
+
+/* 消息正文 */
+.msg-content{line-height:1.85;font-size:.92rem;color:#d0d0d0}
+.msg-content p{margin:4px 0}
+
+.markdown-body h1{font-size:1.35rem;margin:10px 0 6px;color:#fff;font-weight:700;border-bottom:1px solid rgba(255,255,255,.08);padding-bottom:6px}
+.markdown-body h2{font-size:1.15rem;margin:10px 0 5px;color:#f0f0f0;font-weight:700}
+.markdown-body h3{font-size:1.02rem;margin:8px 0 4px;color:#e8e8e8;font-weight:600}
+.markdown-body h1:first-child,
+.markdown-body h2:first-child,
+.markdown-body h3:first-child{margin-top:0}
+
+.markdown-body ul,.markdown-body ol{padding-left:24px;margin:6px 0;line-height:1.8}
+.markdown-body li{margin:3px 0}
+.markdown-body li::marker{color:var(--accent-judge)}
+.markdown-body ul li::marker{content:'▸ ';color:var(--accent-judge);font-size:.75em}
+.markdown-body ol li::marker{color:var(--accent-judge);font-weight:700}
+.markdown-body ul ul,.markdown-body ol ol,.markdown-body ul ol,.markdown-body ol ul{margin:2px 0}
+
+.markdown-body strong{color:#fff;font-weight:700}
+.markdown-body em{color:#d8d8d8;font-style:italic}
+.markdown-body del{color:var(--text-dim);text-decoration:line-through;opacity:.6}
+
+.markdown-body code{background:rgba(255,255,255,.1);padding:3px 7px;border-radius:4px;font-family:var(--font-mono);font-size:.85em;color:#ffb870;white-space:nowrap}
+.markdown-body pre{background:rgba(0,0,0,.45);border:1px solid rgba(255,255,255,.08);border-radius:8px;padding:14px 16px;overflow-x:auto;margin:10px 0;position:relative}
+.markdown-body pre::before{content:'\003C / \003E';position:absolute;top:6px;right:12px;font-size:.65rem;color:rgba(255,255,255,.12);font-family:var(--font-mono);pointer-events:none}
+.markdown-body pre code{background:none;padding:0;font-size:.78rem;color:#c8c8d0;white-space:pre;line-height:1.6}
+.markdown-body blockquote{border-left:3px solid var(--accent-judge);padding:8px 14px;margin:8px 0;color:#b0a060;background:rgba(255,215,64,.04);border-radius:0 6px 6px 0;line-height:1.7}
+.markdown-body blockquote p{display:inline}
+
+/* 表格 */
+.markdown-body table{width:100%;border-collapse:collapse;margin:10px 0;font-size:.85rem;overflow:hidden;border-radius:8px;border:1px solid rgba(255,255,255,.08)}
+.markdown-body thead{background:rgba(255,215,64,.08)}
+.markdown-body th{padding:10px 14px;text-align:left;font-weight:700;color:var(--accent-judge);font-size:.82rem;border-bottom:2px solid rgba(255,215,64,.2);white-space:nowrap}
+.markdown-body td{padding:8px 14px;border-bottom:1px solid rgba(255,255,255,.05);color:#c8c8d0}
+.markdown-body tbody tr:hover{background:rgba(255,255,255,.03)}
+.markdown-body tbody tr:last-child td{border-bottom:none}
+.markdown-body td:first-child,
+.markdown-body th:first-child{padding-left:16px}
+
+/* 链接 */
+.markdown-body a{color:#6ec6ff;text-decoration:none;border-bottom:1px solid rgba(110,198,255,.3);transition:all .2s}
+.markdown-body a:hover{color:#90d5ff;border-bottom-color:rgba(110,198,255,.7)}
+
+/* 分割线 */
+.markdown-body hr{border:none;border-top:1px solid rgba(255,255,255,.06);margin:12px 0}
+
+.msg-loading{padding:20px 0;text-align:center}
+.typing-dots span{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--text-dim);margin:0 3px;animation:bounce 1.4s infinite}
+.typing-dots span:nth-child(2){animation-delay:.2s}
+.typing-dots span:nth-child(3){animation-delay:.4s}
+@keyframes bounce{0%,60%,100%{transform:translateY(0);opacity:.3}30%{transform:translateY(-8px);opacity:1}}
+
+.debate-controls{text-align:center;margin-top:12px}
+.msg-error-text{color:var(--accent-neg);font-size:.82rem;margin-top:6px}
+
+/* ===== 响应式 ===== */
+@media(max-width:1000px){
+  .main-layout{flex-direction:column}
+  .sidebar{width:100%}
+  .sidebar-scroll{flex-direction:row;flex-wrap:wrap;max-height:none}
+  .sidebar-scroll>*{flex:1;min-width:280px}
+  .vs-divider{width:100%}
+  .debate-arena{max-height:55vh}
+}
