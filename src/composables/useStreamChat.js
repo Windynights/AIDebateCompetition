@@ -39,6 +39,10 @@ export function useStreamChat() {
       model: config.model,
       messages,
       stream: true,
+      temperature: config.temperature ?? 0.7,
+      top_p: config.top_p ?? 0.9,
+      frequency_penalty: config.frequency_penalty ?? 0,
+      presence_penalty: config.presence_penalty ?? 0,
       ...(config.extraBody || {}),
     }
 

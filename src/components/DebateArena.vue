@@ -1,7 +1,13 @@
 <template>
   <div class="debate-arena" ref="arenaRef">
     <div v-if="phases.length === 0 && !debating" class="arena-empty">
-      <div class="arena-empty-icon">&#9878;</div>
+      <div class="arena-empty-icon">
+          <svg width="56" height="56" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round">
+            <path d="M16 3L29 10v14L16 29L3 24V10L16 3Z"/>
+            <path d="M12 12l-4 4 4 4" stroke-linecap="round"/>
+            <path d="M20 12l4 4-4 4" stroke-linecap="round"/>
+          </svg>
+        </div>
       <p>配置双方四辩手和裁判后，输入辩题开始标准辩论赛！</p>
     </div>
 
